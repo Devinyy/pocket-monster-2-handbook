@@ -9,6 +9,7 @@ import {
 import {
   getActivityMonth,
   getActivityPeriod,
+  getFixedActivityNotes,
   getMissingActivityMonths,
   getMonthlyActivities,
   type ForumActivityPost,
@@ -61,6 +62,7 @@ export default function Activities() {
       <Row gutter={[14, 14]}>
         {FORUM_MONTHLY_ACTIVITIES.map((activity) => {
           const period = getActivityPeriod(activity.text)
+          const fixedNotes = getFixedActivityNotes(activity.title)
           return (
             <Col xs={24} key={activity.id}>
               <Card
@@ -76,6 +78,11 @@ export default function Activities() {
                 <div style={{ whiteSpace: 'pre-wrap', fontSize: 13.5, lineHeight: 1.8 }}>
                   {activity.text || '（论坛原帖无正文）'}
                 </div>
+                {fixedNotes.length > 0 && (
+                  <Card size="small" title="万圣节固定玩法" style={{ marginTop: 14 }}>
+                    <Bullets items={fixedNotes} />
+                  </Card>
+                )}
               </Card>
             </Col>
           )
