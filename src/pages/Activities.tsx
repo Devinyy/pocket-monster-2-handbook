@@ -9,6 +9,7 @@ import {
 import {
   getActivityMonth,
   getActivityPeriod,
+  getFixedActivityLabel,
   getFixedActivityNotes,
   getMissingActivityMonths,
   getMonthlyActivities,
@@ -18,7 +19,7 @@ import forumPosts from '../data/forum.json'
 
 const { Title, Paragraph } = Typography
 const FORUM = forumPosts as ForumActivityPost[]
-const MONTHLY_ACTIVITY_MONTHS = ['2026.6', '2026.7', '2026.8', '2026.9', '2026.10', '2026.11']
+const MONTHLY_ACTIVITY_MONTHS = ['2026.6', '2026.7', '2026.8', '2026.9', '2026.10', '2026.11', '2026.12']
 const FORUM_MONTHLY_ACTIVITIES = getMonthlyActivities(FORUM, MONTHLY_ACTIVITY_MONTHS)
 const MISSING_MONTHS = getMissingActivityMonths(FORUM, MONTHLY_ACTIVITY_MONTHS)
 const FORUM_MONTH_KEYS = new Set(FORUM_MONTHLY_ACTIVITIES.map((post) => getActivityMonth(post.title)))
@@ -79,7 +80,7 @@ export default function Activities() {
                   {activity.text || '（论坛原帖无正文）'}
                 </div>
                 {fixedNotes.length > 0 && (
-                  <Card size="small" title="万圣节固定玩法" style={{ marginTop: 14 }}>
+                  <Card size="small" title={getFixedActivityLabel(activity.title)} style={{ marginTop: 14 }}>
                     <Bullets items={fixedNotes} />
                   </Card>
                 )}
@@ -93,7 +94,7 @@ export default function Activities() {
             showIcon
             message={MISSING_MONTHS.length > 0
               ? `论坛原帖缺少 ${MISSING_MONTHS.join('、')}，页面未补写活动内容。`
-              : '2026.6 至 2026.11 月度活动均已按论坛原帖同步。'}
+              : '2026.6 至 2026.12 月度活动均已按论坛原帖同步。'}
           />
         </Col>
         {MONTHLY_ACTIVITIES.filter((m) => !FORUM_MONTH_KEYS.has(m.month)).map((m) => (

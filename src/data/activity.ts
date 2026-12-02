@@ -38,6 +38,19 @@ export const HALLOWEEN_FIXED_NOTES = [
   '捕捉鬼精灵欧姆：地点为黄金陵；使用道具：欧姆·道具球。',
 ] as const
 
+// 圣诞节玩法在每年的活动中保持不变；独立于论坛原帖，避免同步时被覆盖。
+export const CHRISTMAS_FIXED_NOTES = [
+  '挂机圣诞小屋一个月。',
+] as const
+
 export function getFixedActivityNotes(title: string): string[] {
-  return /万圣|halloween/i.test(title) ? [...HALLOWEEN_FIXED_NOTES] : []
+  if (/万圣|halloween/i.test(title)) return [...HALLOWEEN_FIXED_NOTES]
+  if (/圣诞|christmas/i.test(title)) return [...CHRISTMAS_FIXED_NOTES]
+  return []
+}
+
+export function getFixedActivityLabel(title: string): string {
+  if (/万圣|halloween/i.test(title)) return '万圣节固定玩法'
+  if (/圣诞|christmas/i.test(title)) return '圣诞节固定玩法'
+  return '节日固定玩法'
 }
